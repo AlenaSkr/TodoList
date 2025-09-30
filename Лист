@@ -1,0 +1,74 @@
+class TodoList {
+    constructor(name) {
+        this.name = name;
+        this.tasks = [];
+        this.nextId = 1;
+    }
+
+    // добавление новой задачи
+    addTask(description) {
+        const task = {
+            id: this.nextId++,
+            description,
+            isComplete: false
+        };
+        this.tasks.push(task);
+    }
+
+    // Отмечает задачу как выполненную по ID
+    completeTask(taskId) {
+        const index = this.tasks.findIndex(task => task.id === taskId);
+        if (index !== -1) {
+            this.tasks[index].isComplete = true;
+        }
+    }
+
+    // Удаляет задачу из списка по ID
+    deleteTask(taskId) {
+        this.tasks = this.tasks.filter(task => task.id !== taskId);
+    }
+
+    // Возвращает все задачи
+    getAllTasks() {
+        return [...this.tasks];
+    }
+
+    // Возвращает только выполненные задачи
+    getCompletedTasks() {
+        return this.tasks.filter(task => task.isComplete);
+    }
+
+    // Возвращает только невыполненные задачи
+    getPendingTasks() {
+        return this.tasks.filter(task => !task.isComplete);
+    }
+
+    // Возвращает количество всех задач, выполненных и оставшихся
+    getTaskCount() {
+        let total = this.tasks.length;
+        let completed = this.tasks.filter(task => task.isComplete).length;
+        let pending = total - completed;
+        return { total, completed, pending };
+    }
+}
+
+const myTodo = new TodoList('Мои задачи');
+
+myTodo.addTask('Поиграть в роблокс');
+myTodo.addTask('Сделать код ');
+myTodo.addTask('Поиграть в танчики');
+
+// Завершение одной задачи
+myTodo.completeTask(1); 
+
+// Проверка статистики
+console.log(myTodo.getTaskCount());
+
+// Просмотр невыполненных задач
+console.log(myTodo.getPendingTasks()); 
+
+// Убираем ненужную задачу
+myTodo.deleteTask(2); 
+
+// Ещё раз проверим статистику
+console.log(myTodo.getTaskCount()); 
